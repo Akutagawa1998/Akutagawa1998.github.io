@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% assign date_format = '%B %-d, %Y' %}
+{% assign language_label = 'Reading language' %}
+{% if page.lang == 'zh-CN' %}
+  {% assign date_format = '%Y年%-m月%-d日' %}
+  {% assign language_label = '阅读语言' %}
+{% endif %}
+<article class="illustrated-essay">
+  <div class="essay-gallery" aria-hidden="true">
+    <div class="essay-frames">
+      {% include ink-stage.liquid %}
+      <span class="essay-lower-anchor"></span>
+    </div>
+  </div>
+  <div class="essay-reading">
+    <header class="essay-header">
+      <h1>{{ page.title | escape }}</h1>
+      <div class="essay-details">
+        <p class="essay-meta">
+          <span class="essay-meta-line">
+            <span>
+              {%- if page.lang == 'zh-CN' %}创作于{% else %}Created on{% endif %}
+              <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: date_format }}</time>
+            </span>
+            {% comment %}The dot leads the reading time, so on a narrow screen it is clipped when that item starts a new line.{% endcomment %}
+            <span>
+              <span class="essay-meta-dot" aria-hidden="true">·</span>
+              {%- if page.lang == 'zh-CN' %}预计阅读 {{ page.reading_time }} 分钟{% else %}{{ page.reading_time }} min read{% endif -%}
+            </span>
+          </span>
+        </p>
+        <nav class="essay-languages" aria-label="{{ language_label }}">
+          {% capture alternate -%}
+            <a href="{{ page.translation.url | relative_url }}" lang="{{ page.translation.lang }}" hreflang="{{ page.translation.lang }}" rel="alternate">
+              {{- page.translation.label -}}
+            </a>
+          {%- endcapture %}
+          {% comment %}English always comes first, so the switch does not move between the two pages.{% endcomment %}
+          {% if page.lang == 'zh-CN' %}
+            {{ alternate }}
+            <span class="essay-languages-rule" aria-hidden="true"></span>
+            <span lang="zh-CN" aria-current="page">中文</span>
+          {% else %}
+            <span lang="en" aria-current="page">English</span>
+            <span class="essay-languages-rule" aria-hidden="true"></span>
+            {{ alternate }}
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+    <div class="essay-prose" id="markdown-content">{{ content }}</div>
+  </div>
+</article>
+<script type="module" src="{{ '/assets/js/illustrated-essay.js' | relative_url | bust_file_cache }}"></script>

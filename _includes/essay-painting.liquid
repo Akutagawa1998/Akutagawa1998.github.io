@@ -1,0 +1,14 @@
+<figure class="essay-plate">
+  <img
+    src="{{ include.file | prepend: page.paintings_path | relative_url }}"
+    alt="{{ include.alt | escape }}"
+    width="1500"
+    height="990"
+    {% if include.opening %}
+      fetchpriority="high"
+    {% else %}
+      loading="lazy"
+    {% endif %}
+    decoding="async"
+  >
+</figure>

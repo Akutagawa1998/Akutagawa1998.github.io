@@ -2,6 +2,99 @@
  * Blog post and listing styles
  ******************************************************************************/
 
+:root {
+  --blog-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --blog-paper: #f8f5ee;
+  --blog-ink: #302b25;
+  --blog-muted: #725848;
+  --blog-rule: #c9c0b0;
+}
+
+html[data-theme="dark"] {
+  --blog-paper: #201e1a;
+  --blog-ink: #f3eee3;
+  --blog-muted: #c9b398;
+  --blog-rule: #534b40;
+}
+
+body:has(.blog-index) {
+  background-color: var(--blog-paper);
+}
+
+.blog-index {
+  font-family: var(--blog-serif);
+
+  .header-bar {
+    padding: clamp(1rem, 5vw, 3rem) 0 1.65rem;
+    border-bottom: 1px solid var(--blog-rule);
+    text-align: left;
+
+    h1 {
+      margin-bottom: 0.25rem;
+      color: var(--blog-ink);
+      font-family: var(--blog-serif);
+      font-size: clamp(3.5rem, 8vw, 5.5rem);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      color: var(--blog-muted);
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+  }
+
+  .post-list li {
+    padding-block: clamp(1.5rem, 4vw, 2.8rem);
+    border-color: var(--blog-rule);
+
+    .post-title {
+      color: var(--blog-ink);
+      font-family: var(--blog-serif);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      text-wrap: balance;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--blog-muted);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+    }
+
+    .post-meta,
+    .post-tags a {
+      color: var(--blog-muted);
+    }
+  }
+}
+
+.blog-entry-with-art {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.blog-entry-image {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (max-width: 40rem) {
+  .blog-entry-with-art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .header-bar {
   border-bottom: 1px solid var(--global-divider-color);
   text-align: center;

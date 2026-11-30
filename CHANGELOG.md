@@ -1,3 +1,27 @@
+## [1.6.0] - 2026-11-30
+
+### Features
+
+- New blog post, "Beyond the Reach of Language", in English and Chinese (`/blog/2026/beyond-the-reach-of-language/` and `…/zh/`), on its own illustrated-essay layout.
+- One ink-wash picture sits at the foot of the screen while the essay scrolls above it. It keeps one size and one place from the first line to the last. As each paragraph comes up, the scene changes in place (coffee, old books, a podcast, a field guide, a mountain path), and the figure's pose and small gestures follow the scroll.
+- The lines nearest the picture soften into it, so the text reads as one window above the art. Page Down, Page Up and Space turn the text a window at a time and never skip the line just above the picture.
+- Under the title, one line in the essay's own serif: date and reading time on the left (small capitals in English), the language switch (English | 中文) on the right. English always comes first, so the switch does not move between the two pages. Posts in the ordinary post layout that set a `translation` get an English · 中文 link too.
+- The blog index uses the essay's paper colours and serif, and shows a post's thumbnail beside its title.
+- A page can set its own `lang`, and `<html lang>` follows it, so the Chinese page is set in Songti.
+
+### Design Rationale
+
+- A draft opened with the picture larger and in the middle of the screen, then dried it out and redrew it at the foot as the reader scrolled. On a 1440×900 screen that left two or three lines of text visible above it. Both were the same drawing, so it is now drawn once, at the foot, and the first screen shows the whole first paragraph.
+- The date and language line was small sans-serif text between two rules, unrelated to the serif title. It is now set in the essay's type and closed by one hairline. On narrow phones the reading time moves to a second line; its separator dot sits in a clipped gutter, so no line starts or ends on a dot.
+- `_sass/_illustrated-essay.scss` has no `calc()` or `clamp()` around custom properties. jekyll-minifier breaks both: besides the `calc()` damage described in 1.5.1, it turns `0px` into `0`, which is invalid inside `clamp()`. The script measures the layout anyway, so it sets the text's clip, fade and bottom space in pixels.
+
+### Notes & Caveats
+
+- Checked on the production build (minified and purged) in Chrome and in WebKit at 1440×900 and 375×812, and the date line's wrap at 360×740. Dark mode was checked in Chrome.
+- With reduced motion the scenes change in steps and the text does not soften.
+- Without JavaScript, and in print, the essay is one column with each painting after its paragraph.
+- Firefox has not been looked at.
+
 ## [1.5.1] - 2026-11-24
 
 ### Features

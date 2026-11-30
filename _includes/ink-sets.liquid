@@ -1,0 +1,244 @@
+{% if include.plane == 'back' %}
+  <defs>
+    <linearGradient id="set-ink" x1="0" y1="0" x2=".92" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#313d3c" />
+      <stop offset=".62" stop-color="#657071" />
+      <stop offset="1" stop-color="#424c4b" />
+    </linearGradient>
+    <linearGradient id="set-slate-wash" x1="0" y1=".12" x2=".91" y2=".84">
+      <stop stop-color="#83918a" /><stop offset=".42" stop-color="#68756b" /> <stop offset=".73" stop-color="#525f59"
+      /><stop offset="1" stop-color="#78827a" />
+    </linearGradient>
+    <linearGradient id="set-soft-wash" x1=".05" y1="0" x2=".87" y2="1">
+      <stop stop-color="#f4ecdb" /><stop offset=".49" stop-color="#ebdfc7" /> <stop offset=".75" stop-color="#d6c8ae"
+      /><stop offset="1" stop-color="#efe5d0" />
+    </linearGradient>
+    <!-- A single ink mark swells under pressure, then lifts off the paper. -->
+    <path id="set-leaf" d="M0 0Q4 -3 9 -8Q15 -15 30 -15L39 -18Q35 -13 30 -10L34 -13Q19 -2 10 -2L15 -6Q9 -2 0 0Z" />
+    <g id="set-penguin">
+      <path fill="#3c4544" d="M3 32Q7 21 5 14Q2 3 10 0Q18 -1 19 8L25 12L18 12Q17 16 20 23Q25 34 20 41Q14 46 6 40L1 43L5 37Z" />
+      <path fill="#e8e5d8" d="M12 10Q17 12 14 17Q13 23 18 30Q21 36 18 39Q13 42 9 36Q5 28 11 18Z" />
+      <path fill="#273b3d" d="M8 17Q13 22 6 33L3 36Q4 28 8 17Z" />
+    </g>
+    <g id="set-twig" fill="url(#set-slate-wash)">
+      <path d="M4 116Q61 81 108 9Q71 80 7 122ZM43 86Q31 64 18 53Q41 68 45 82ZM64 62Q92 59 118 40Q93 62 61 68Z" />
+      <use href="#set-leaf" transform="translate(40 83) rotate(-126) scale(.88)" />
+      <use href="#set-leaf" transform="translate(55 75) rotate(-85) scale(.85)" />
+      <use href="#set-leaf" transform="translate(63 69) rotate(22) scale(1.04)" />
+      <use href="#set-leaf" transform="translate(80 49) rotate(24) scale(.92)" />
+      <use href="#set-leaf" transform="translate(91 30) rotate(-57) scale(.68)" />
+      <use href="#set-leaf" transform="translate(31 95) rotate(136) scale(.7)" />
+    </g>
+  </defs>
+
+  <g data-set="4" data-fly="landscape" data-cue="0" visibility="hidden">
+    <image
+      href="{{ '/assets/img/beyond-the-reach/ink-far-peaks.webp' | relative_url }}"
+      x="-8"
+      y="-55.809"
+      width="877.136"
+      height="262.529"
+      preserveAspectRatio="none"
+    />
+  </g>
+  <g data-set="4" data-fly="landscape" data-cue=".40" visibility="hidden">
+    <image
+      href="{{ '/assets/img/beyond-the-reach/ink-near-ridge.webp' | relative_url }}"
+      x="-8"
+      y="100.289"
+      width="817.545"
+      height="256.447"
+      preserveAspectRatio="none"
+    />
+  </g>
+  <g data-set="4" data-fly="wing" data-cue=".70" visibility="hidden">
+    <image
+      href="{{ '/assets/img/beyond-the-reach/ink-reed-bank.webp' | relative_url }}"
+      x="-8"
+      y="230.033"
+      width="398.318"
+      height="368.959"
+      preserveAspectRatio="none"
+    />
+  </g>
+  <g data-set="4" data-fly="floor" data-cue=".12" visibility="hidden">
+    <image
+      href="{{ '/assets/img/beyond-the-reach/ink-mountain-path.webp' | relative_url }}"
+      x="224.091"
+      y="263.482"
+      width="768.409"
+      height="410.518"
+      preserveAspectRatio="none"
+    />
+  </g>
+  <g data-set="4" data-fly="loft" data-cue=".9" visibility="hidden">
+    <image
+      href="{{ '/assets/img/beyond-the-reach/ink-pine-bluff.webp' | relative_url }}"
+      x="591.045"
+      y="93.193"
+      width="550.955"
+      height="580.807"
+      preserveAspectRatio="none"
+    />
+  </g>
+
+  <g data-set="0" data-fly="wing" data-cue="0.1">
+    <image
+      href="{{ '/assets/img/beyond-the-reach/ink-hills.webp' | relative_url }}"
+      x="26"
+      y="107"
+      width="480"
+      height="180"
+      opacity=".69"
+      style="mix-blend-mode: multiply"
+    />
+  </g>
+  <g data-set="0" data-fly="loft" data-cue="0.4" opacity=".66">
+    <use href="#set-twig" transform="translate(-24 69) rotate(9) scale(.99)" />
+  </g>
+
+  <g data-set="1" data-fly="loft" data-cue="0.1" visibility="hidden">
+    <path fill="#b8afa0" d="M242 109A32 32 0 1 1 212 152Q257 159 242 109Z" />
+    <path fill="#92a4a2" opacity=".34" d="M74 176Q121 164 169 173T265 168Q241 184 192 179Q137 173 74 181Z" />
+  </g>
+  <g data-set="1" data-fly="wing" data-cue="0.6" visibility="hidden">
+    <path fill="#6d6354" opacity=".79" d="M91 320Q175 317 302 313L311 315Q252 323 101 327Z" />
+    <g data-shard="">
+      <path fill="url(#set-slate-wash)" d="M103 299L228 294L232 309L103 315Q109 307 103 299Z" />
+      <path fill="#dfd5c4" d="M113 301L228 296L229 301L112 308Z" />
+      <path fill="#978470" d="M112 286L217 281L217 294L110 300Z" />
+    </g>
+    <g fill="#535d59" opacity=".9" data-shard="">
+      <path d="M241 274L247 274L254 314L247 314ZM251 267L265 266L270 314L258 314ZM276 278L289 276L299 312L286 314Z" />
+    </g>
+  </g>
+
+  <!-- Two people speaking to each other on the screen. The narrator has no microphone. -->
+  <g data-set="2" data-fly="wing" data-cue="0.25" visibility="hidden">
+    <g data-shard="">
+      <path fill="url(#set-ink)" d="M79 276Q161 272 351 274L359 460L93 475Q87 403 79 276Z" />
+      <path fill="#e5ded0" d="M86 282L345 281L351 453L99 464Z" />
+      <path fill="#aebab4" opacity=".35" d="M88 285L344 282L346 323Q285 305 224 330Q155 353 94 329Z" />
+    </g>
+    <g data-shard="">
+      <g data-gesture="speaker-left">
+        <image
+          href="{{ '/assets/img/beyond-the-reach/ink-host-left.webp' | relative_url }}"
+          x="106"
+          y="296"
+          width="112"
+          height="136"
+          preserveAspectRatio="xMidYMax meet"
+        />
+      </g>
+      <g data-gesture="speaker-right">
+        <image
+          href="{{ '/assets/img/beyond-the-reach/ink-host-right.webp' | relative_url }}"
+          x="224"
+          y="292"
+          width="111"
+          height="133"
+          preserveAspectRatio="xMidYMax meet"
+        />
+      </g>
+      <path fill="#776e61" d="M100 427L349 417L351 425L98 438Z" />
+      <g fill="#414947">
+        <path d="M188 373Q190 369 194 372L202 383Q204 387 200 390Q196 392 193 388L186 379Z" />
+        <path d="M198 388L203 389L199 396L200 423L196 424L196 395Z" />
+        <path d="M246 374Q250 372 252 376Q254 379 251 384L245 392Q240 396 237 391Q235 387 239 382Z" />
+        <path d="M239 392L243 394L245 421L240 421Z" />
+      </g>
+    </g>
+    <path data-shard="" fill="#737c75" d="M93 472L355 457L416 485L162 505L119 492Z" />
+    <path fill="#9fa99c" d="M116 472L351 461L385 480L157 495Z" />
+  </g>
+
+  <g data-set="3" data-fly="wing" data-cue="0.1" visibility="hidden">
+    <image
+      href="{{ '/assets/img/beyond-the-reach/ink-hills.webp' | relative_url }}"
+      x="50"
+      y="141"
+      width="420"
+      height="154"
+      opacity=".54"
+      style="mix-blend-mode: multiply"
+    />
+    <path fill="#829e9c" opacity=".52" d="M58 302Q119 290 161 300T258 300Q233 308 160 305T67 308ZM94 315Q141 309 202 314L232 313Q189 321 136 317Z" />
+    <path fill="#5f716d" opacity=".7" d="M272 203Q279 196 286 205Q291 200 302 201Q292 203 286 210Q280 205 272 203Z" />
+  </g>
+  <!-- The display, field guide and camera share the same work table. -->
+  <g data-set="3" data-fly="wing" data-cue="0.42" visibility="hidden">
+    <g data-shard="">
+      <path fill="url(#set-ink)" d="M226 351Q295 342 383 339L390 429L241 446Q230 393 226 351Z" />
+      <path fill="#deded2" d="M232 355L379 343L385 423L244 439Z" />
+      <path
+        fill="#a2b4b2"
+        opacity=".60"
+        d="M236 401Q260 390 282 392Q303 375 328 378L351 365Q367 374 382 373L384 393Q342 389 300 404Q266 403 240 414Z"
+      />
+      <path fill="#879e9c" opacity=".48" d="M243 419Q270 408 289 410L321 403Q351 407 383 394L383 399Q352 413 321 410L285 416Z" />
+      <path fill="#f5eee0" opacity=".76" d="M231 357L309 348L282 354L233 362Z" />
+    </g>
+    <g data-shard="">
+      <path fill="#7e8379" d="M296 437L312 435L317 452L335 454L337 458L286 462L282 459L301 455Z" />
+      <path fill="#4d5754" d="M285 460L334 455L340 458L287 464Z" />
+    </g>
+  </g>
+
+  <g data-set="0" data-thru="3" data-fly="desk" data-cue="0.6">
+    <path
+      fill="#726e5f"
+      opacity=".28"
+      d="M40 517Q207 500 368 508L403 512L448 510Q514 512 562 514L615 516Q773 516 951 503L927 509L898 512L905 510Q741 526 580 521L515 520L533 518L453 520L395 516L313 517Q176 512 59 521Z"
+    />
+    <path fill="#60615a" opacity=".41" d="M65 514Q202 505 339 508L399 510Q272 510 140 515L53 519ZM791 516L929 509L908 513Z" />
+  </g>
+{% else %}
+  <g data-set="0" data-fly="wing" data-cue="0.25">
+    <g data-shard="">
+      <image href="{{ '/assets/img/beyond-the-reach/ink-mill-body.webp' | relative_url }}" x="143" y="419" width="93.06" height="89.77" />
+    </g>
+    <g data-shard="">
+      <g data-gesture="crank">
+        <image href="{{ '/assets/img/beyond-the-reach/ink-mill-crank.webp' | relative_url }}" x="143" y="380" width="93.06" height="39.48" />
+      </g>
+    </g>
+  </g>
+  <g data-set="0" data-fly="floor" data-cue="0.65">
+    <image href="{{ '/assets/img/beyond-the-reach/ink-cup.webp' | relative_url }}" x="279" y="467" width="53" height="42.66" />
+  </g>
+  <g data-set="0" data-fly="floor" data-cue="0.1">
+    <image href="{{ '/assets/img/beyond-the-reach/ink-basket.webp' | relative_url }}" x="421" y="474" width="110" height="45.47" />
+  </g>
+
+  <g data-set="1" data-fly="floor" data-cue="0.25" visibility="hidden">
+    <path data-shard="" fill="#675d50" d="M357 448L386 441L462 461L543 445L567 493L479 516L399 502Z" />
+    <path fill="url(#set-soft-wash)" d="M363 445Q407 440 463 460Q494 445 542 441L559 487Q502 494 478 510Q446 494 396 494Z" />
+    <g data-gesture="page">
+      <path fill="#eee6d5" d="M464 461Q456 434 442 423Q462 425 484 447L479 507Q472 484 464 461Z" />
+      <path fill="#aaa48e" opacity=".64" d="M464 460Q473 479 479 508Q471 493 461 464Z" />
+    </g>
+    <path fill="#898878" opacity=".7" d="M384 454L433 461L437 464L390 458ZM399 470L434 475L441 478L398 473ZM499 460L538 450L536 454L501 464Z" />
+  </g>
+
+  <g data-set="3" data-fly="wing" data-cue="0.25" visibility="hidden">
+    <g data-shard="">
+      <path fill="url(#set-slate-wash)" d="M177 466L197 461L201 455L218 454L226 460L248 458L251 493L182 502Z" />
+      <path fill="#c6c6b6" opacity=".63" d="M183 478L208 471L202 474L210 473L189 480ZM184 491L198 486L193 490Z" />
+      <path fill="#838e85" d="M179 464L199 460L202 454L216 453L223 457L244 456L247 463L181 475Z" />
+      <path fill="#c2bca9" d="M227 466Q247 464 246 478Q245 490 231 492Q217 494 217 483Q214 472 227 466Z" />
+      <path fill="#353f3f" d="M230 470Q243 469 241 479Q239 487 230 487Q220 489 222 481Q221 475 230 470Z" />
+    </g>
+    <path fill="none" stroke="#65645b" stroke-width="2" d="M179 474Q151 478 154 495T117 503" />
+  </g>
+  <g data-set="3" data-fly="floor" data-cue="0.57" visibility="hidden">
+    <path fill="#6e776b" data-shard="" d="M355 439L378 431L471 457L533 433L564 491L479 518L381 495Z" />
+    <path fill="url(#set-soft-wash)" d="M358 437Q404 428 471 455Q490 441 534 429L560 487Q517 493 477 511Q445 492 385 489Z" />
+    <path fill="#a3b6b0" opacity=".74" d="M380 466Q402 449 414 458L434 454L455 471Q430 466 410 473ZM392 479Q424 469 461 485L461 490Z" />
+    <g>
+      <use href="#set-penguin" transform="translate(492 453) rotate(-16) scale(.72)" />
+      <use href="#set-penguin" transform="translate(515 456) rotate(-13) scale(.54)" />
+      <use href="#set-penguin" transform="translate(415 455) rotate(6) scale(.47)" />
+    </g>
+  </g>
+{% endif %}

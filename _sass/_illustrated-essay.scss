@@ -1,0 +1,385 @@
+// The default single-column layout also serves print and readers without JavaScript.
+body:has(.illustrated-essay) {
+  background: var(--blog-paper);
+}
+
+.container:has(> .illustrated-essay) {
+  max-width: 96rem;
+  padding-inline: clamp(1.35rem, 4.5vw, 4.75rem);
+  margin-top: clamp(1.25rem, 3vw, 2.75rem) !important;
+}
+
+.illustrated-essay {
+  color: var(--blog-ink);
+  font-family: var(--blog-serif, Georgia, "Songti SC", SimSun, serif);
+  max-width: 43rem;
+  margin: 0 auto;
+  padding-bottom: clamp(2rem, 6vw, 6rem);
+
+  &:lang(zh) {
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, var(--blog-serif, serif);
+  }
+
+  // One size with and without the scripted spread, so the title never jumps on load.
+  .essay-header {
+    margin: 0 0 1.5rem;
+
+    h1 {
+      color: var(--blog-ink);
+      font: inherit;
+      font-size: clamp(2.15rem, 4.4vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      margin: 0 0 1.05rem;
+      text-wrap: balance;
+    }
+  }
+
+  &:lang(zh) .essay-header h1 {
+    font-size: clamp(2.1rem, 4.1vw, 3.05rem);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  // A quiet colophon line: what and when on the left, the other language on the right,
+  // set in the essay's own serif and closed by one hairline.
+  .essay-details {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--blog-rule);
+    color: var(--blog-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+  }
+
+  &:lang(en) .essay-details {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.075em;
+  }
+
+  &:lang(zh) .essay-details {
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: lining-nums;
+  }
+
+  // Every item but the first carries its dot in a leading gutter. The line starts one
+  // gutter early, so a dot that would begin a wrapped line falls outside and is clipped.
+  // No calc() here: the production minifier breaks calc() around hyphenated custom properties.
+  .essay-meta {
+    --essay-meta-gutter: 1.3em;
+    --essay-meta-pull: -1.3em;
+
+    margin: 0;
+    overflow: hidden;
+    color: inherit;
+
+    // The theme colors every bare span; these take the line's own tone.
+    span {
+      color: inherit;
+    }
+
+    time {
+      color: var(--blog-ink);
+    }
+  }
+
+  .essay-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: var(--essay-meta-pull);
+
+    > span {
+      padding-inline-start: var(--essay-meta-gutter);
+      white-space: nowrap;
+    }
+  }
+
+  .essay-meta-dot {
+    display: inline-block;
+    width: var(--essay-meta-gutter);
+    margin-inline-start: var(--essay-meta-pull);
+    text-align: center;
+    text-indent: 0.075em;
+    opacity: 0.7;
+  }
+
+  &:lang(zh) .essay-meta {
+    --essay-meta-gutter: 1.1em;
+    --essay-meta-pull: -1.1em;
+  }
+
+  .essay-languages {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+
+    a,
+    [aria-current] {
+      color: var(--blog-muted);
+      text-decoration: none;
+      // A full-size touch target that does not make the line any taller.
+      padding: 0.65rem 0.15rem;
+      margin: -0.65rem -0.15rem;
+    }
+
+    [aria-current] {
+      color: var(--blog-ink);
+    }
+
+    // Synthesized small caps would shrink the Chinese label on the English page.
+    [lang|="zh"] {
+      font-variant-caps: normal;
+      letter-spacing: 0.04em;
+      font-size: 0.875rem;
+    }
+
+    a {
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.3em;
+      transition:
+        color 0.2s ease,
+        text-decoration-color 0.2s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--blog-ink);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  // The current language reads in ink; the other waits in the muted tone.
+  .essay-languages-rule {
+    align-self: center;
+    width: 1px;
+    height: 0.85em;
+    background: var(--blog-rule);
+  }
+
+  .essay-prose {
+    color: var(--blog-ink);
+    font-size: clamp(1.12rem, 1.48vw, 1.32rem);
+    line-height: 1.68;
+    font-weight: 400;
+  }
+
+  .essay-prose p {
+    margin: 0;
+    color: inherit;
+
+    em {
+      color: inherit;
+    }
+  }
+
+  &:lang(zh) .essay-prose {
+    font-size: clamp(1.075rem, 1.4vw, 1.25rem);
+    line-height: 1.98;
+  }
+
+  .essay-plate {
+    margin: 1.3rem 0 2.65rem;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .essay-gallery {
+    display: none;
+  }
+}
+
+@media screen {
+  .illustrated-essay.essay-spread {
+    // One picture, one place: it rests at the foot of the screen from the first line.
+    // The script pins its top to the lower anchor; this top only holds until then.
+    --essay-stage-top: 73svh;
+    --essay-footroom: 2.5rem;
+    --essay-frame-width: min(100%, 34svh, 23rem);
+
+    isolation: isolate;
+    padding-bottom: 0;
+
+    // The stage occupies its own part of the screen, below the reading window.
+    // Its zero-height anchor lets the title and prose flow together from the top.
+    .essay-gallery {
+      position: sticky;
+      top: var(--essay-stage-top);
+      height: 0;
+      display: grid;
+      justify-items: center;
+      align-items: start;
+      pointer-events: none;
+    }
+
+    .essay-frames {
+      position: relative;
+      container-type: inline-size;
+      width: var(--essay-frame-width);
+      aspect-ratio: 1000 / 660;
+    }
+
+    .ink-stage {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .essay-gallery,
+    .essay-frames,
+    .ink-stage {
+      background: transparent;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .essay-lower-anchor {
+      position: fixed;
+      bottom: var(--essay-footroom);
+      // As tall as the picture (1000 × 660), so its top is where the picture rests.
+      height: 66cqw;
+      width: 0;
+      pointer-events: none;
+    }
+
+    // The script sets every edge in pixels. The production minifier breaks calc() and
+    // clamp() that hold custom properties, so none of these lengths is computed here.
+    .essay-reading {
+      position: relative;
+      display: flow-root;
+      clip-path: inset(-0.5em -0.5em var(--essay-clip-bottom, 0px));
+      // Stops are measured up from the bottom: clear below the clip, fully inked one fade above it.
+      mask-image: linear-gradient(to top, transparent var(--essay-clip-bottom, 0px), black var(--essay-fade-edge, 0px));
+      // Bring even the last sentence above the vignette with native page scroll.
+      padding-bottom: var(--essay-tail-space, 42svh);
+    }
+
+    .essay-plate {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      margin: 0;
+    }
+
+    .essay-prose p + .essay-plate + p {
+      margin-top: clamp(1.8rem, 4.5svh, 3rem);
+    }
+  }
+
+  html.transition .illustrated-essay {
+    .essay-reading,
+    .essay-frames,
+    .ink-stage * {
+      transition: none !important;
+    }
+  }
+
+  html[data-theme="dark"] .illustrated-essay {
+    .ink-stage,
+    .essay-plate img {
+      filter: invert(0.88) hue-rotate(180deg);
+    }
+  }
+}
+
+@media screen and (max-width: 32rem) {
+  .illustrated-essay {
+    .essay-header {
+      margin-bottom: 1.1rem;
+    }
+
+    .essay-header h1 {
+      margin-bottom: 0.8rem;
+    }
+
+    .essay-details {
+      row-gap: 0.15rem;
+      padding-bottom: 0.6rem;
+      font-size: 0.8125rem;
+    }
+
+    // Date and reading time stay on one line from 375px phones up.
+    &:lang(en) .essay-details {
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .illustrated-essay.essay-spread {
+    --essay-stage-top: 70svh;
+    --essay-footroom: 4.5rem;
+    --essay-frame-width: min(100%, 31svh);
+  }
+}
+
+@media screen and (max-height: 31rem) {
+  .container:has(> .illustrated-essay) {
+    margin-top: 0.85rem !important;
+  }
+
+  .illustrated-essay {
+    .essay-header {
+      margin-bottom: 0.7rem;
+    }
+
+    .essay-header h1 {
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .essay-details {
+      padding-bottom: 0.35rem;
+    }
+  }
+
+  .illustrated-essay.essay-spread {
+    --essay-stage-top: 63svh;
+    --essay-frame-width: min(100%, 32svh);
+    --essay-footroom: 3.75rem;
+  }
+}
+
+@media print {
+  body:has(.illustrated-essay) {
+    --blog-ink: #111;
+    --blog-muted: #444;
+    --blog-paper: #fff;
+    --blog-rule: #aaa;
+    background: white;
+  }
+
+  .illustrated-essay {
+    padding: 0;
+
+    .essay-plate {
+      break-before: avoid;
+
+      img {
+        max-height: 12rem;
+        object-fit: contain;
+        object-position: center;
+      }
+    }
+
+    .essay-languages {
+      display: none;
+    }
+
+    .essay-prose {
+      font-size: 12pt;
+    }
+  }
+}

@@ -16,7 +16,7 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
-<div class="post">
+<div class="post blog-index">
 
 {% assign blog_name_size = site.blog_name | size %}
 {% assign blog_description_size = site.blog_description | size %}
@@ -25,7 +25,7 @@ pagination:
 
   <div class="header-bar">
     <h1>{{ site.blog_name }}</h1>
-    <h2>{{ site.blog_description }}</h2>
+    <p>{{ site.blog_description }}</p>
   </div>
   {% endif %}
 
@@ -124,8 +124,8 @@ pagination:
 
 {% if post.thumbnail %}
 
-<div class="row">
-          <div class="col-sm-9">
+<div class="blog-entry-with-art">
+          <div class="blog-entry-text">
 {% endif %}
         <h3>
         {% if post.redirect == blank %}
@@ -139,9 +139,9 @@ pagination:
           <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
         {% endif %}
       </h3>
-      <p>{{ post.description }}</p>
+      {% if post.description %}<p>{{ post.description }}</p>{% endif %}
       <p class="post-meta">
-        {{ read_time }} min read &nbsp; &middot; &nbsp;
+        {{ post.reading_time | default: read_time }} min read &nbsp; &middot; &nbsp;
         {{ post.date | date: '%B %d, %Y' }}
         {% if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}
@@ -178,9 +178,7 @@ pagination:
 
 </div>
 
-  <div class="col-sm-3">
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
-  </div>
+  <img class="blog-entry-image" src="{{ post.thumbnail | relative_url }}" alt="">
 </div>
 {% endif %}
     </li>

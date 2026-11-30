@@ -1,0 +1,10 @@
+// The custom highlight paints the glyph itself. The paper and drawings remain
+// visible through the spaces between letters, words and lines.
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @for $level from 1 through 7 {
+    .essay-prose ::highlight(essay-focus-#{$level}) {
+      color: transparent;
+      text-shadow: 0 0 ($level * 0.25px) var(--blog-ink);
+    }
+  }
+}
