@@ -65,7 +65,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-beyond-the-reach-of-language",
+            },{id: "post-night-flight-on-gold-mountain",
+        
+          title: "Night Flight on Gold Mountain",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/night-flight-on-gold-mountain/";
+          
+        },
+      },{id: "post-beyond-the-reach-of-language",
         
           title: "Beyond the Reach of Language",
         
