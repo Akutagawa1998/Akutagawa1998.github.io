@@ -1,0 +1,332 @@
+{% comment %}
+  The scenes of "Night Flight on Gold Mountain", one for each paragraph: 0 the pills, 1 the laptop,
+  2 the files rising off its screen, 3 the box it came in, 4 and 5 the billboards on Highway 101,
+  6 Hongfu, and 8 the road under the waning moon, down which he drives away.
+{% endcomment %}
+{% if include.plane == 'back' %}
+  <metadata data-ink-choreography="">{{ site.data.night_flight_choreography | jsonify }}</metadata>
+  <defs>
+    <linearGradient id="set-ink" x1="0" y1="0" x2=".92" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#313d3c" />
+      <stop offset=".62" stop-color="#657071" />
+      <stop offset="1" stop-color="#424c4b" />
+    </linearGradient>
+  </defs>
+
+  <!-- The road ahead, under a waning moon. The view pulls back and his car drives off down it. -->
+  <g data-set="8" data-fly="landscape" data-cue="0" visibility="hidden">
+    <path fill="#b8afa0" transform="translate(232 118)" d="M22.7 21.1A31 31 0 1 1 8.2 -29.9A27 27 0 1 0 22.7 21.1Z" />
+    <image
+      href="{{ '/assets/img/night-flight/ink-clouds-1.webp' | relative_url }}"
+      x="30"
+      y="205"
+      width="540"
+      height="61"
+      preserveAspectRatio="none"
+      opacity=".9"
+    />
+  </g>
+  <g data-set="8" data-fly="landscape" data-cue=".40" visibility="hidden">
+    <image
+      href="{{ '/assets/img/night-flight/ink-skyline.webp' | relative_url }}"
+      x="30"
+      y="332"
+      width="440"
+      height="79"
+      preserveAspectRatio="none"
+    />
+    <image
+      href="{{ '/assets/img/night-flight/ink-clouds-2.webp' | relative_url }}"
+      x="360"
+      y="262"
+      width="500"
+      height="55"
+      preserveAspectRatio="none"
+      opacity=".8"
+    />
+  </g>
+  <g data-set="8" data-fly="floor" data-cue=".12" visibility="hidden">
+    <image
+      href="{{ '/assets/img/night-flight/ink-night-road.webp' | relative_url }}"
+      x="197"
+      y="360"
+      width="689"
+      height="222"
+      preserveAspectRatio="none"
+    />
+  </g>
+
+  <g data-set="8" data-fly="floor" data-cue=".3" visibility="hidden">
+    <g data-drift="-255 -91" data-scale="0.36" data-from="0.3" data-pivot="700 537">
+      <image
+        href="{{ '/assets/img/night-flight/ink-car.webp' | relative_url }}"
+        x="625"
+        y="490"
+        width="150"
+        height="94"
+        preserveAspectRatio="none"
+      />
+    </g>
+  </g>
+
+  <!-- A cabin window stays beside him for the flight. -->
+  <g data-set="0" data-thru="2" data-fly="loft" data-cue="0.1">
+    <image href="{{ '/assets/img/night-flight/ink-window.webp' | relative_url }}" x="96" y="58" width="130" height="176" preserveAspectRatio="none" />
+  </g>
+
+  <!-- The laptop, and the list of files on its screen. -->
+  <g data-set="1" data-thru="2" data-fly="wing" data-cue="0.25" visibility="hidden">
+    <g transform="translate(105 75) scale(.85)">
+      <g data-shard="">
+        <path fill="url(#set-ink)" d="M79 276Q161 272 351 274L359 460L93 475Q87 403 79 276Z" />
+        <path fill="#e5ded0" d="M86 282L345 281L351 453L99 464Z" />
+        <path fill="#aebab4" opacity=".32" d="M96 342L340 340L341 363L97 365Z" />
+      </g>
+      <path
+        data-shard=""
+        fill="#7f887f"
+        opacity=".78"
+        d="M106 299h7v7h-7Z M120 300h16v4h-16Z M141 300h26v4h-26Z M172 300h12v4h-12Z M278 300h14v4h-14Z M296 300h9v4h-9Z M309 300h20v4h-20Z M106 322h7v7h-7Z M120 323h12v4h-12Z M137 323h20v4h-20Z M278 323h14v4h-14Z M296 323h9v4h-9Z M309 323h20v4h-20Z M106 345h7v7h-7Z M120 346h16v4h-16Z M141 346h12v4h-12Z M278 346h14v4h-14Z M296 346h9v4h-9Z M309 346h20v4h-20Z M106 368h7v7h-7Z M120 369h26v4h-26Z M151 369h26v4h-26Z M278 369h14v4h-14Z M296 369h9v4h-9Z M309 369h20v4h-20Z M106 391h7v7h-7Z M120 392h16v4h-16Z M141 392h12v4h-12Z M278 392h14v4h-14Z M296 392h9v4h-9Z M309 392h20v4h-20Z M106 414h7v7h-7Z M120 415h12v4h-12Z M137 415h12v4h-12Z M154 415h16v4h-16Z M175 415h12v4h-12Z M278 415h14v4h-14Z M296 415h9v4h-9Z M309 415h20v4h-20Z"
+      />
+      <path data-shard="" fill="#737c75" d="M93 472L355 457L416 485L162 505L119 492Z" />
+      <path fill="#9fa99c" d="M116 472L351 461L385 480L157 495Z" />
+    </g>
+  </g>
+  <!-- The screen wrinkles like paper, and the files rise off it as pages of a picture-story book. -->
+  <g data-set="2" data-fly="wing" data-cue="0.3" visibility="hidden">
+    <g transform="translate(105 75) scale(.85)">
+      <image
+        href="{{ '/assets/img/night-flight/ink-crumple.webp' | relative_url }}"
+        x="74"
+        y="268"
+        width="290"
+        height="208"
+        preserveAspectRatio="none"
+      />
+    </g>
+  </g>
+  <g data-set="2" data-fly="loft" data-cue="0.55" visibility="hidden">
+    <g data-drift="-40 -100 -14" data-pivot="300 256"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-sheets-1.webp' | relative_url }}"
+        x="262"
+        y="210"
+        width="76"
+        height="89"
+        preserveAspectRatio="none"
+    /></g>
+    <g data-drift="10 -88 9" data-pivot="391 210"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-sheets-2.webp' | relative_url }}"
+        x="352"
+        y="168"
+        width="78"
+        height="83"
+        preserveAspectRatio="none"
+    /></g>
+    <g data-drift="40 -112 16" data-pivot="479 255"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-sheets-3.webp' | relative_url }}"
+        x="440"
+        y="214"
+        width="78"
+        height="81"
+        preserveAspectRatio="none"
+    /></g>
+    <g data-drift="52 -54 -8" data-pivot="552 184"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-sheets-4.webp' | relative_url }}"
+        x="506"
+        y="148"
+        width="92"
+        height="74"
+        preserveAspectRatio="none"
+    /></g>
+    <g data-drift="-14 -40 6" data-pivot="364 134"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-sheets-5.webp' | relative_url }}"
+        x="322"
+        y="98"
+        width="84"
+        height="75"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+
+  <!-- The box it came in, six winters ago. Far below the window, the world goes on changing. -->
+  <g data-set="3" data-fly="wing" data-cue="0.25" visibility="hidden">
+    <image href="{{ '/assets/img/night-flight/ink-box.webp' | relative_url }}" x="185" y="345" width="250" height="166" preserveAspectRatio="none" />
+  </g>
+  <g data-set="3" data-fly="loft" data-cue="0.5" visibility="hidden">
+    <image
+      href="{{ '/assets/img/night-flight/ink-clouds-1.webp' | relative_url }}"
+      x="60"
+      y="196"
+      width="420"
+      height="47"
+      preserveAspectRatio="none"
+      opacity=".85"
+    />
+    <image
+      href="{{ '/assets/img/night-flight/ink-clouds-2.webp' | relative_url }}"
+      x="170"
+      y="236"
+      width="340"
+      height="37"
+      preserveAspectRatio="none"
+      opacity=".7"
+    />
+    <g data-drift="-96 -5"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-plane.webp' | relative_url }}"
+        x="200"
+        y="148"
+        width="150"
+        height="28"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+
+  <!-- Highway 101. The billboards run at him and past him; he is the one standing still. -->
+  <g data-set="4" data-thru="6" data-fly="loft" data-cue="0.1" visibility="hidden">
+    <image
+      href="{{ '/assets/img/night-flight/ink-clouds-3.webp' | relative_url }}"
+      x="70"
+      y="150"
+      width="380"
+      height="38"
+      preserveAspectRatio="none"
+      opacity=".7"
+    />
+  </g>
+  <g data-set="4" data-thru="5" data-fly="wing" data-cue="0.7" visibility="hidden" opacity=".68">
+    <g data-stream="1300 1 0.78"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-billboards-3.webp' | relative_url }}"
+        x="-130"
+        y="344"
+        width="92"
+        height="162"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+  <g data-set="4" data-thru="5" data-fly="wing" data-cue="0.6" visibility="hidden" opacity=".78">
+    <g data-stream="1340 1.25 0.05"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-billboards-5.webp' | relative_url }}"
+        x="-150"
+        y="352"
+        width="108"
+        height="155"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+  <g data-set="4" data-thru="5" data-fly="wing" data-cue="0.55" visibility="hidden" opacity=".82">
+    <g data-stream="1350 1.75 0"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-billboards-1.webp' | relative_url }}"
+        x="-150"
+        y="303"
+        width="118"
+        height="207"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+  <g data-set="4" data-thru="5" data-fly="wing" data-cue="0.45" visibility="hidden" opacity=".88">
+    <g data-stream="1360 1.5 0.55"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-billboards-2.webp' | relative_url }}"
+        x="-160"
+        y="296"
+        width="120"
+        height="213"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+  <g data-set="5" data-fly="wing" data-cue="0.3" visibility="hidden">
+    <g data-stream="1400 1.5 0.4"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-billboards-6.webp' | relative_url }}"
+        x="-180"
+        y="314"
+        width="146"
+        height="198"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+  <g data-set="4" data-thru="5" data-fly="wing" data-cue="0.25" visibility="hidden">
+    <g data-stream="1410 1.5 0"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-billboards-5.webp' | relative_url }}"
+        x="-185"
+        y="292"
+        width="150"
+        height="215"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+  <g data-set="4" data-thru="5" data-fly="wing" data-cue="0.2" visibility="hidden">
+    <g data-stream="1420 2 0.18"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-billboards-4.webp' | relative_url }}"
+        x="-190"
+        y="290"
+        width="160"
+        height="220"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+
+  <!-- Hongfu flees Luoyang by night. -->
+  <g data-set="6" data-fly="wing" data-cue="0.1" visibility="hidden">
+    <image href="{{ '/assets/img/night-flight/ink-gate.webp' | relative_url }}" x="56" y="292" width="400" height="82" preserveAspectRatio="none" />
+  </g>
+  <g data-set="6" data-fly="loft" data-cue="0.4" visibility="hidden">
+    <g data-drift="-150 0" data-bob="7 5"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-rider.webp' | relative_url }}"
+        x="250"
+        y="150"
+        width="236"
+        height="172"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+
+  <g data-set="0" data-thru="6" data-fly="desk" data-cue="0.6">
+    <path
+      fill="#726e5f"
+      opacity=".28"
+      d="M40 517Q207 500 368 508L403 512L448 510Q514 512 562 514L615 516Q773 516 951 503L927 509L898 512L905 510Q741 526 580 521L515 520L533 518L453 520L395 516L313 517Q176 512 59 521Z"
+    />
+    <path fill="#60615a" opacity=".41" d="M65 514Q202 505 339 508L399 510Q272 510 140 515L53 519ZM791 516L929 509L908 513Z" />
+  </g>
+{% else %}
+  <g data-set="0" data-thru="2" data-fly="floor" data-cue="0.65">
+    <image href="{{ '/assets/img/beyond-the-reach/ink-cup.webp' | relative_url }}" x="118" y="467" width="53" height="42.66" />
+  </g>
+  <g data-set="0" data-fly="floor" data-cue="0.25">
+    <image href="{{ '/assets/img/night-flight/ink-pills.webp' | relative_url }}" x="392" y="426" width="58" height="85" preserveAspectRatio="none" />
+  </g>
+  <g data-set="3" data-fly="floor" data-cue="0.6" visibility="hidden">
+    <image
+      href="{{ '/assets/img/night-flight/ink-milk-tea.webp' | relative_url }}"
+      x="100"
+      y="412"
+      width="52"
+      height="99"
+      preserveAspectRatio="none"
+    />
+  </g>
+  <g data-set="4" data-thru="6" data-fly="floor" data-cue="0.2" visibility="hidden">
+    <g data-sway="3" data-pivot="520 448"
+      ><image
+        href="{{ '/assets/img/night-flight/ink-wheel.webp' | relative_url }}"
+        x="470"
+        y="378"
+        width="100"
+        height="140"
+        preserveAspectRatio="none"
+    /></g>
+  </g>
+{% endif %}

@@ -20,8 +20,9 @@
     </mask>
   </defs>
   <g data-ink-paper="" mask="url(#ink-paper-edge)">
-    {% include ink-sets.liquid plane='back' %}
+    {% assign sets = include.sets | default: 'ink-sets.liquid' %}
+    {% include {{ sets }} plane='back' %}
     {% include ink-actor.liquid %}
-    {% include ink-sets.liquid plane='front' %}
+    {% include {{ sets }} plane='front' %}
   </g>
 </svg>

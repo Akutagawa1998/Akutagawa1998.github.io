@@ -1,11 +1,35 @@
 // Every drawing has one skeleton. Hands stay in stage coordinates at the table,
 // then the same shoulders, elbows, wrists and ankles turn and walk the mountain path.
-const poses = [
-  { lean: -6, nod: -10, far: [455, 486, -27, 572, 416, 0], near: [502, 491, -8, 719, 439, 0.8] },
-  { lean: -8, nod: -11, far: [449, 454, -8, 584, 408, 0.3], near: [524, 476, 3, 715, 448, 0.6] },
-  { lean: 3, nod: 4, far: [470, 503, -5, 591, 439, 0.5], near: [677, 226, 62, 762, 373, 0.2] },
-  { lean: -8, nod: -12, far: [468, 458, 12, 577, 419, 0.7], near: [522, 483, 6, 707, 451, 0.75] },
-];
+// A choreography is one essay's part for him: a pose at the table for each paragraph,
+// how far each hand sways there, and the stretch of the essay over which he rises,
+// turns and walks away. An essay's stage can carry its own; this one is the first essay's.
+// With `drive: [x, y, size]` he does not walk: the view pulls back from the wheel to a car
+// at that place on the stage, drawn that many times smaller, and he fades into it.
+export const tableChoreography = {
+  poses: [
+    { lean: -6, nod: -10, far: [455, 486, -27, 572, 416, 0], near: [502, 491, -8, 719, 439, 0.8] },
+    { lean: -8, nod: -11, far: [449, 454, -8, 584, 408, 0.3], near: [524, 476, 3, 715, 448, 0.6] },
+    { lean: 3, nod: 4, far: [470, 503, -5, 591, 439, 0.5], near: [677, 226, 62, 762, 373, 0.2] },
+    { lean: -8, nod: -12, far: [468, 458, 12, 577, 419, 0.7], near: [522, 483, 6, 707, 451, 0.75] },
+  ],
+  sway: {
+    far: [
+      [8, -2],
+      [10, -11],
+      [0, 0],
+      [2, -5],
+    ],
+    near: [
+      [0, 0],
+      [0, -2],
+      [1, -2],
+      [-3, -1],
+    ],
+  },
+  finale: [3, 4],
+  // The pose in which his near hand holds the earpiece.
+  ear: 2,
+};
 const actors = new WeakMap();
 const radians = Math.PI / 180;
 const lerp = (from, to, fraction) => from + (to - from) * fraction;
@@ -136,10 +160,9 @@ function drawHand(arm, wx, wy, angle, grip) {
   );
 }
 
-function gestureAt(scene, near, wave) {
-  const x = near ? [0, 0, 1, -3] : [8, 10, 0, 2];
-  const y = near ? [0, -2, -2, -1] : [-2, -11, 0, -5];
-  return [x[scene] * wave, y[scene] * wave];
+function gestureAt(sway, scene, near, wave) {
+  const [x, y] = sway[near ? "near" : "far"][scene];
+  return [x * wave, y * wave];
 }
 
 function pathX(walk) {
@@ -191,25 +214,30 @@ function drawLeg(leg, rise, walk, walkBlend, cx, cy, scale) {
   );
 }
 
-export function poseActor(root, position, movement = 0) {
+export function poseActor(root, position, movement = 0, choreography = tableChoreography) {
   let actor = actors.get(root);
   if (!actor) {
     actor = bindActor(root);
     actors.set(root, actor);
   }
-  const p = clamp(position, 4);
-  const finale = clamp(p - 3);
-  const index = Math.min(3, Math.floor(p));
-  const after = Math.min(3, index + 1);
-  const t = Math.min(3, p) - index,
+  const { poses, sway: handSway, ear: earPose } = choreography;
+  const [finaleStart, finaleEnd] = choreography.finale;
+  const last = poses.length - 1;
+  const p = clamp(position, finaleEnd);
+  const finale = clamp((p - finaleStart) / (finaleEnd - finaleStart));
+  const index = Math.min(last, Math.floor(p));
+  const after = Math.min(last, index + 1);
+  const t = Math.min(last, p) - index,
     blend = smooth(t),
     lift = Math.sin(Math.PI * t);
   const from = poses[index],
     to = poses[after];
-  const rise = smooth(finale, 0.07, 0.42);
-  const turn = smooth(finale, 0.15, 0.55);
-  const walk = smooth(finale, 0.29, 1);
-  const walkBlend = smooth(finale, 0.3, 0.46);
+  const drive = choreography.drive;
+  const onFoot = drive ? 0 : finale;
+  const rise = smooth(onFoot, 0.07, 0.42);
+  const turn = smooth(onFoot, 0.15, 0.55);
+  const walk = smooth(onFoot, 0.29, 1);
+  const walkBlend = smooth(onFoot, 0.3, 0.46);
   const wave = Math.sin(clamp(movement) * Math.PI * 2) * (1 - smooth(finale, 0, 0.1));
   const scale = lerp(1, 0.76, rise) - 0.515 * walk;
   const centerX = lerp(690, 674, rise) + pathX(walk) - 674;
@@ -217,11 +245,19 @@ export function poseActor(root, position, movement = 0) {
   const sway = Math.sin(walk * 6 * Math.PI) * walkBlend;
   const centerY = groundY - (206 * rise + 3.2 * Math.abs(sway)) * scale;
   const lean = lerp(lerp(from.lean, to.lean, blend) + 0.65 * wave, 1.8 * sway, rise);
-  const nod = lerp(lerp(from.nod, to.nod, blend) + wave, 12, smooth(finale, 0, 0.21)) - 10 * turn;
-  actor.group.setAttribute("transform", `translate(${centerX} ${centerY}) scale(${scale}) translate(-690 -510)`);
+  const nod = lerp(lerp(from.nod, to.nod, blend) + wave, 12, smooth(onFoot, 0, 0.21)) - 10 * turn;
+  let [placeX, placeY, size] = [centerX, centerY, scale];
+  if (drive) {
+    const pull = smooth(finale, 0.1, 0.46);
+    placeX = lerp(placeX, drive[0], pull);
+    placeY = lerp(placeY, drive[1], pull);
+    size = lerp(size, drive[2], pull);
+    actor.group.setAttribute("opacity", (1 - smooth(finale, 0.16, 0.4)).toFixed(3));
+  }
+  actor.group.setAttribute("transform", `translate(${placeX} ${placeY}) scale(${size}) translate(-690 -510)`);
   actor.torso.setAttribute("transform", `rotate(${lean} 690 510)`);
   actor.head.setAttribute("transform", `translate(${20 * turn} 0) rotate(${nod} 670 277)`);
-  actor.earpiece.setAttribute("opacity", clamp((0.85 - Math.abs(p - 2)) * 2));
+  actor.earpiece.setAttribute("opacity", earPose == null ? 0 : clamp((0.85 - Math.abs(p - earPose)) * 2));
   turnBrushwork(actor, turn);
   for (const leg of actor.legs) drawLeg(leg, rise, walk, walkBlend, centerX, centerY, scale);
   for (const arm of actor.arms) {
@@ -229,11 +265,11 @@ export function poseActor(root, position, movement = 0) {
     const side = near ? "near" : "far";
     const [sx, sy] = rotate(near ? 743 : 635, near ? 319 : 312, 690, 510, lean);
     let [tipX, tipY, angle, ex, ey, grip] = from[side].map((v, i) => lerp(v, to[side][i], blend));
-    const first = gestureAt(index, near, wave),
-      last = gestureAt(after, near, wave);
-    tipX += lerp(first[0], last[0], blend);
-    tipY += lerp(first[1], last[1], blend) - lift * (near ? 19 : 29);
-    const contact = near ? Math.max(0, 1 - Math.abs(p - 2)) : 0;
+    const here = gestureAt(handSway, index, near, wave),
+      next = gestureAt(handSway, after, near, wave);
+    tipX += lerp(here[0], next[0], blend);
+    tipY += lerp(here[1], next[1], blend) - lift * (near ? 19 : 29);
+    const contact = near && earPose != null ? Math.max(0, 1 - Math.abs(p - earPose)) : 0;
     const ear = rotate(677, 226, 670, 277, nod);
     const [earX, earY] = rotate(...ear, 690, 510, lean);
     tipX += (earX - 677) * contact;
@@ -241,7 +277,7 @@ export function poseActor(root, position, movement = 0) {
     angle -= lift * (near ? 5 : 11);
     ex += lift * (near ? 6 : 2);
     ey -= lift * 12;
-    const release = smooth(finale, 0.055, 0.43);
+    const release = smooth(onFoot, 0.055, 0.43);
     const stride = (near ? 1 : -1) * sway;
     tipX = lerp(tipX, near ? 763 + stride * 17 : 623 + stride * 18, release);
     tipY = lerp(tipY, near ? 519 - stride * 10 : 507 - stride * 14, release) - 42 * Math.sin(Math.PI * release);

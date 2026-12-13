@@ -31,7 +31,34 @@ function prepareStage(root) {
       scene: piece.scene,
     }))
   );
-  const stage = { pieces, gestures };
+  // A part of an object can also move by its own attributes while the object is on stage:
+  // data-drift="x y turn" carries it that far, data-stream="span laps phase" runs it across
+  // the stage again and again, data-bob="height beats" lifts it, data-sway="angle" rocks it,
+  // data-scale="size" brings it to that size. data-pivot="x y" is the point it turns and
+  // scales about. A part of the last landscape moves over his leaving instead, and
+  // data-from="fraction" holds it still until that much of the leaving has passed.
+  const list = (text) =>
+    text
+      ? text
+          .trim()
+          .split(/[\s,]+/)
+          .map(Number)
+      : null;
+  const movers = pieces.flatMap((piece) =>
+    Array.from(piece.node.querySelectorAll("[data-drift], [data-stream], [data-bob], [data-sway]"), (node) => ({
+      node,
+      piece,
+      drift: list(node.dataset.drift),
+      stream: list(node.dataset.stream),
+      bob: list(node.dataset.bob),
+      sway: list(node.dataset.sway),
+      scale: list(node.dataset.scale),
+      from: Number(node.dataset.from || 0),
+      pivot: list(node.dataset.pivot) || [0, 0],
+      last: "",
+    }))
+  );
+  const stage = { pieces, gestures, movers };
   stageCache.set(root, stage);
   return stage;
 }
@@ -103,18 +130,21 @@ function flyPiece(piece, relative, amount) {
   });
 }
 
-export function setScenery(root, position, movement, reduced = false) {
-  const { pieces, gestures } = stageCache.get(root) || prepareStage(root);
+// `finale` is the stretch of the essay over which he leaves the table. `landscape` is the
+// scene he walks into, and `table` the last scene whose objects wait for him to turn.
+export function setScenery(root, position, movement, reduced = false, { finale = [3, 4], landscape = 4, table = 3 } = {}) {
+  const { pieces, gestures, movers } = stageCache.get(root) || prepareStage(root);
   const cuePosition = reduced ? Math.round(position) : position;
+  const leaving = (cuePosition - finale[0]) / (finale[1] - finale[0]);
   for (const piece of pieces) {
     const relative = cuePosition < piece.scene ? cuePosition - piece.scene : Math.max(0, cuePosition - piece.lastScene);
     let amount = 0;
-    if (piece.scene === 4) {
+    if (piece.scene === landscape) {
       // The pass opens as he looks up. The trail settles under his first step.
-      amount = ease((cuePosition - 3.08 - piece.cue * 0.16) / 0.44);
-    } else if (piece.lastScene === 3 && relative > 0) {
+      amount = ease((leaving - 0.08 - piece.cue * 0.16) / 0.44);
+    } else if (piece.lastScene === table && relative > 0) {
       // Keep the workplace legible until he turns, then clear his legs to walk.
-      amount = 1 - ease((relative - 0.14 - piece.cue * 0.1) / 0.24);
+      amount = 1 - ease((leaving - 0.14 - piece.cue * 0.1) / 0.24);
     } else if (relative > -1 && relative < 1) {
       amount = relative < 0 ? ease((relative + 0.69 - piece.cue * 0.18) / 0.47) : 1 - ease((relative - 0.035 - piece.cue * 0.18) / 0.52);
     }
@@ -129,5 +159,42 @@ export function setScenery(root, position, movement, reduced = false) {
     if (name === "page") node.setAttribute("transform", `rotate(${(1 - Math.cos(phase)) * -12} 477 506)`);
     if (name === "speaker-left") node.setAttribute("transform", `rotate(${swing * 2.5} 147 430)`);
     if (name === "speaker-right") node.setAttribute("transform", `rotate(${-swing * 2} 289 427)`);
+  }
+
+  const swing = Math.sin(phase);
+  for (const mover of movers) {
+    const { scene, lastScene } = mover.piece;
+    let along;
+    if (scene === landscape) {
+      if (leaving <= 0) continue;
+      along = ease((leaving - mover.from) / (1 - mover.from));
+    } else {
+      if (cuePosition <= scene - 1 || cuePosition >= lastScene + 1) continue;
+      // From half a scene before the object's first scene to half a scene after its last.
+      along = Math.max(0, Math.min(1, (cuePosition - scene + 0.5) / (lastScene - scene + 1)));
+    }
+    let x = 0;
+    let y = 0;
+    let turn = 0;
+    if (mover.drift) {
+      x += mover.drift[0] * along;
+      y += mover.drift[1] * along;
+      turn += (mover.drift[2] || 0) * along;
+    }
+    if (mover.stream) {
+      const [span, laps, lead = 0] = mover.stream;
+      x += ((along * laps + lead) % 1) * span;
+    }
+    if (mover.bob) y -= mover.bob[0] * Math.abs(Math.sin(along * Math.PI * mover.bob[1]));
+    if (mover.sway) turn += mover.sway[0] * swing;
+    const [pivotX, pivotY] = mover.pivot;
+    let transform = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(2)} ${pivotX} ${pivotY})`;
+    if (mover.scale) {
+      const size = 1 + (mover.scale[0] - 1) * along;
+      transform += ` translate(${pivotX} ${pivotY}) scale(${size.toFixed(3)}) translate(${-pivotX} ${-pivotY})`;
+    }
+    if (transform === mover.last) continue;
+    mover.last = transform;
+    mover.node.setAttribute("transform", transform);
   }
 }

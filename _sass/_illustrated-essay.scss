@@ -186,6 +186,18 @@ body:has(.illustrated-essay) {
     line-height: 1.98;
   }
 
+  // An essay without paintings has nothing between its paragraphs but this space.
+  .essay-prose p + p {
+    margin-top: 1.15em;
+  }
+
+  // A quoted verse keeps its line breaks and, on the Chinese page, its own language's face.
+  .essay-verse {
+    font-family: var(--blog-serif, Georgia, serif);
+    font-style: italic;
+    line-height: 1.68;
+  }
+
   .essay-plate {
     margin: 1.3rem 0 2.65rem;
 
@@ -275,7 +287,8 @@ body:has(.illustrated-essay) {
       margin: 0;
     }
 
-    .essay-prose p + .essay-plate + p {
+    .essay-prose p + .essay-plate + p,
+    .essay-prose p + p {
       margin-top: clamp(1.8rem, 4.5svh, 3rem);
     }
   }

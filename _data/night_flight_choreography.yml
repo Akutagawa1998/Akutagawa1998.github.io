@@ -1,0 +1,28 @@
+# The figure's part in "Night Flight on Gold Mountain", read by assets/js/ink-actor.js.
+# One pose at the table for each paragraph. lean turns his body and nod his head, in degrees.
+# far and near are his two arms: [fingertip x, fingertip y, hand angle, elbow x, elbow y, grip].
+poses:
+  - { lean: -2, nod: 7, far: [498, 494, -6, 585, 432, 0.3], near: [632, 252, 40, 740, 398, 0.5] } # swallows the pills
+  - { lean: -7, nod: -9, far: [438, 474, -14, 572, 414, 0.2], near: [472, 488, -4, 716, 440, 0.3] } # clears the laptop
+  - { lean: 1, nod: 8, far: [444, 478, -10, 580, 420, 0.1], near: [476, 492, -2, 720, 444, 0.1] } # watches the pages rise
+  - { lean: -6, nod: -11, far: [425, 434, 6, 572, 410, 0.6], near: [448, 480, 2, 714, 446, 0.5] } # reaches into the box
+  - { lean: 2, nod: 1, far: [512, 400, -52, 592, 396, 0.9], near: [545, 470, -20, 712, 430, 0.9] } # drives
+  - { lean: 4, nod: -6, far: [512, 402, -52, 592, 398, 0.9], near: [545, 471, -20, 712, 432, 0.9] } # nods at the wheel
+  - { lean: 1, nod: 9, far: [512, 400, -52, 592, 396, 0.9], near: [545, 470, -20, 712, 430, 0.9] } # looks up at Hongfu
+  - { lean: 2, nod: 0, far: [512, 400, -52, 592, 396, 0.9], near: [545, 470, -20, 712, 430, 0.9] } # drives on
+# How far each hand moves, [x, y], with the small gesture of its pose.
+sway:
+  far: [[0, 0], [6, -4], [0, 0], [5, -3], [2, -3], [1, -2], [0, 0], [0, 0]]
+  near: [[2, -3], [-5, -3], [0, 0], [-3, -2], [-2, 3], [-1, 2], [0, 0], [0, 0]]
+# The view starts to pull back late in the seventh paragraph. By the end of the verse his car is far down the road.
+finale: [6.25, 8]
+# He drives away instead of walking: the view pulls back to his car, which is at this place
+# on the stage and this many times smaller than the close view of him.
+drive: [704, 548, 0.24]
+# The scene he drives into, and the last scene whose objects wait for the view to pull back.
+landscape: 8
+table: 6
+# The essay ends on short paragraphs: keep the scroll stops evenly spaced to the last line.
+closing: spread
+# No pose has him hold an earpiece.
+ear: null

@@ -1,3 +1,29 @@
+## [1.7.0] - 2026-12-13
+
+### Features
+
+- New blog post, "Night Flight on Gold Mountain" (《金山夜奔》), in English and Chinese (`/blog/2026/night-flight-on-gold-mountain/` and `…/zh/`), illustrated in the same way as the first essay: the same figure, one ink-wash picture at the foot of the screen, a new scene for each paragraph.
+- Its scenes: he swallows the pills beside a cabin window; clears his laptop; the screen crumples and the files rise off it as pages of a picture-story book; the box the laptop came in, with a cup of milk tea and an airliner over cloud; Highway 101, where billboards run at him and past him while he holds the wheel; Hongfu galloping over a city gate; and a road under a waning moon. Over the last two paragraphs and the verse the view pulls back from the wheel, and his car drives away down that road toward a far bridge.
+- An essay can now bring its own scenes and its own part for the figure. `ink_sets` in the front matter names the include with the scenes (`_includes/night-flight-sets.liquid`), and that include carries the figure's poses from `_data/night_flight_choreography.yml`. Without `ink_sets` the stage plays the first essay's.
+- Parts of a scene can move by attributes while they are on stage: `data-drift` (carried across), `data-stream` (run across the stage again and again, used for the billboards), `data-bob`, `data-sway` and `data-scale`. Parts of the last landscape move over his leaving, which is how the car drives off.
+- A choreography can end in a drive instead of a walk (`drive: [x, y, size]`): he keeps his hands on the wheel, the view pulls back to a car at that place, and he fades into it.
+- An essay that sets no `paintings_path` is laid out without the stage, as one column of text. A quoted verse (`<p class="essay-verse">`) is set in italics and keeps its line breaks.
+
+### Design Rationale
+
+- The figure is the first essay's, moved by the same script, so the two essays read as one series. Only what he does and what stands around him is new. The first essay ends with him walking into the hills; this one is about a drive, so it ends with the car going on down the road, with miles to go. The poses, the hand sway and the stretch over which he leaves were constants in `assets/js/ink-actor.js` and `assets/js/ink-sets.js`; they are now arguments whose defaults are the first essay's values. Over 1,992 states (every 0.025 of a paragraph, forwards and backwards, three gesture phases, with and without reduced motion) the old and new scripts set the same attributes on the first essay's stage to six decimal places.
+- The picture elements were painted by two image models from one brief, with the first essay's four pictures as the style reference: Gemini (Nano Banana, through Antigravity) and GPT (Codex's image tool). Both sets were usable. The stage takes the billboards, city gate, road and picture-story pages from GPT, where bolder shapes read better at the picture's small size, and the rest from Gemini. Three more of Gemini's billboards run with GPT's, because the essay calls them all sorts. The car is Gemini's, the broadest-brushed of three candidates. The laptop, the file list, the moon and the ground line are drawn as paths, like the first essay's flat props.
+- The essay ends on three short paragraphs, which cannot be scrolled up to the reading line, so their scroll stops would all fall on the last scroll position and the ending would jump. This essay's choreography asks for the stops to be spaced in proportion and to end at the last scroll position (`closing: spread`). The first essay does not ask and keeps its stops.
+- With reduced motion each paragraph shows one still, and a still that would fall in the middle of his leaving shows the end of it instead.
+- Both pages say 4 min read: the blog index's own formula (words / 180 + 1) gives 4 for the 609 English words, the same as for the first essay.
+
+### Notes & Caveats
+
+- The English text is a translation by Gemini 4 Neon (Medium), run through Antigravity, with five small edits afterwards: a dangling participle and "Highway 101" in the billboard sentence, "flying / flew" there to echo the title, the parallel structure of the sentence about agents, and one tense.
+- The billboards carry abstract marks (a four-pointed sparkle, a ring, a spiral) and no words or real logos.
+- The seven stills for readers without JavaScript and for print (`assets/img/night-flight/*.webp` without the `ink-` prefix) are renders of the stage itself, so they must be rendered again if a scene changes.
+- Checked on the dev server in Chrome at 1440×900 and 375×812, in light and dark, and in WebKit at both sizes; the first essay still plays as before. Reduced motion was reasoned from the code and not run in a browser with the setting on. Firefox has not been looked at.
+
 ## [1.6.0] - 2026-11-30
 
 ### Features

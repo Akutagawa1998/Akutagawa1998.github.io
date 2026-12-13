@@ -7,13 +7,20 @@ layout: default
   {% assign date_format = '%Y年%-m月%-d日' %}
   {% assign language_label = '阅读语言' %}
 {% endif %}
+{% comment %}
+  The ink stage needs an essay's paintings. An essay that sets no paintings_path is the
+  same page without it: a single column of text. ink_sets names the include that holds
+  an essay's own scenes; without it the stage plays the first essay's.
+{% endcomment %}
 <article class="illustrated-essay">
-  <div class="essay-gallery" aria-hidden="true">
-    <div class="essay-frames">
-      {% include ink-stage.liquid %}
-      <span class="essay-lower-anchor"></span>
+  {% if page.paintings_path %}
+    <div class="essay-gallery" aria-hidden="true">
+      <div class="essay-frames">
+        {% include ink-stage.liquid sets=page.ink_sets %}
+        <span class="essay-lower-anchor"></span>
+      </div>
     </div>
-  </div>
+  {% endif %}
   <div class="essay-reading">
     <header class="essay-header">
       <h1>{{ page.title | escape }}</h1>
@@ -53,4 +60,6 @@ layout: default
     <div class="essay-prose" id="markdown-content">{{ content }}</div>
   </div>
 </article>
-<script type="module" src="{{ '/assets/js/illustrated-essay.js' | relative_url | bust_file_cache }}"></script>
+{% if page.paintings_path %}
+  <script type="module" src="{{ '/assets/js/illustrated-essay.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

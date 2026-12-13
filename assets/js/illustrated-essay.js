@@ -1,4 +1,4 @@
-import { poseActor } from "./ink-actor.js";
+import { poseActor, tableChoreography } from "./ink-actor.js";
 import { setScenery } from "./ink-sets.js";
 import { createReadingFocus } from "./essay-reading-focus.js";
 
@@ -10,6 +10,17 @@ const lowerAnchor = essay.querySelector(".essay-lower-anchor");
 const paragraphs = Array.from(prose.querySelectorAll(":scope > p"));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (fraction) => Math.max(0, Math.min(1, fraction));
+// An essay's stage may carry its own part for the figure and its own scenes.
+const score = stage?.querySelector("[data-ink-choreography]");
+const choreography = score ? JSON.parse(score.textContent) : tableChoreography;
+const scenes = score ? { finale: choreography.finale, landscape: choreography.landscape, table: choreography.table } : undefined;
+
+// With reduced motion each paragraph shows one still. None of them is the middle of his walk.
+function still(position) {
+  const [start, end] = choreography.finale;
+  const step = Math.round(position);
+  return step > start && step < end ? end : step;
+}
 
 if (stage && lowerAnchor && paragraphs.length > 1) {
   const focus = createReadingFocus(paragraphs);
@@ -53,6 +64,18 @@ if (stage && lowerAnchor && paragraphs.length > 1) {
       const inset = i === paragraphs.length - 1 ? bounds.height * 0.8 : bounds.height * 0.35;
       return Math.max(0, Math.min(limit, y + bounds.top + inset - readingLine));
     });
+    // An essay that closes on short paragraphs cannot bring them up to the reading line,
+    // so several stops would fall on the last scroll position together. Its stage asks
+    // for the stops to keep their spacing and end exactly there instead.
+    if (choreography.closing === "spread") {
+      const reach = paragraphs.map((paragraph, i) => {
+        const bounds = paragraph.getBoundingClientRect();
+        const inset = i === paragraphs.length - 1 ? bounds.height * 0.8 : bounds.height * 0.35;
+        return Math.max(0, y + bounds.top + inset - readingLine);
+      });
+      const end = reach[reach.length - 1];
+      if (end > limit && end > 0) stops = reach.map((stop, i) => (i === 0 ? 0 : (stop * limit) / end));
+    }
     // The coffee scene holds while its paragraph is read, then the book scene begins.
     stops[0] = Math.min(stops[1] * 0.56, window.innerHeight * 0.6);
     focus.measure();
@@ -71,7 +94,7 @@ if (stage && lowerAnchor && paragraphs.length > 1) {
     const distance = stops[i + 1] - stops[i];
     const fraction = distance > 0 ? clamp((y - stops[i]) / distance) : Number(y > 0);
     const position = i + fraction;
-    const pose = reduced.matches ? Math.round(position) : position;
+    const pose = reduced.matches ? still(position) : position;
     const gesture = reduced.matches ? 0 : opening < 1 ? opening : fraction;
 
     // The prose reads down to just above the picture.
@@ -81,8 +104,8 @@ if (stage && lowerAnchor && paragraphs.length > 1) {
     const fade = Math.max(0, Math.min(fadeLimit, clipBottom - tailSpace));
     reading.style.setProperty("--essay-clip-bottom", clipBottom + "px");
     reading.style.setProperty("--essay-fade-edge", clipBottom + fade + "px");
-    setScenery(stage, pose, gesture, reduced.matches);
-    poseActor(stage, pose, gesture);
+    setScenery(stage, pose, gesture, reduced.matches, scenes);
+    poseActor(stage, pose, gesture, choreography);
     focus.draw(y, window.innerHeight, reduced.matches, readingBottom);
   }
 
