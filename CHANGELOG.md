@@ -1,3 +1,22 @@
+## [1.8.0] - 2026-12-15
+
+### Features
+
+- Both essays now open in Chinese. `/blog/2026/beyond-the-reach-of-language/` and `/blog/2026/night-flight-on-gold-mountain/` show the Chinese text, and the blog index, the feed and the sitemap list them under their Chinese titles (语言无法到达之处, 金山夜奔). The English versions moved to `…/en/`; the switch at the top of each essay still leads from one to the other.
+- The old `…/zh/` addresses still work. Each is now a small page on a new layout, `_layouts/redirect.liquid`, that sends the reader on to the essay's address at once, names that address as canonical, and is kept out of the sitemap and out of search engines.
+- The blog index gives a post title in another language than the site's its own `lang`, so browsers and screen readers treat the Chinese titles as Chinese.
+
+### Design Rationale
+
+- The essays were written in Chinese and the English is a translation. The Chinese text is now the post in `_posts/` and the English a page in `_pages/`, the arrangement the two languages had the other way round. The index, the feed and the thumbnails come from the post as before, and the essay layout did not change.
+- The site has no redirect plugin (jekyll-redirect-from is not installed). For two addresses a static page with a meta refresh and a canonical link does the same without adding one.
+
+### Notes & Caveats
+
+- A link to an essay's old English address now opens the Chinese text, with "English" one click away at the top of the page.
+- Feed readers will see the two entries change to Chinese titles and text under the same addresses.
+- Checked on the dev server in Chrome (blog index, both language versions of both essays, the redirects, the Chinese essay scrolled to its end with no console errors) and on a production build by value (`lang`, titles, canonical links, redirects, index, sitemap, feed); a redirect page from the production build forwards in Chrome. Not looked at in WebKit this time: no layout, style or script of the essays changed.
+
 ## [1.7.1] - 2026-12-15
 
 ### Features

@@ -1,33 +1,33 @@
 ---
 layout: illustrated-essay
 paintings_path: /assets/img/beyond-the-reach/
-title: Beyond the Reach of Language
+title: 语言无法到达之处
 date: 2026-11-30
-lang: en
+lang: zh-CN
 thumbnail: /assets/img/beyond-the-reach/coffee.webp
 reading_time: 4
 translation:
-  url: /blog/2026/beyond-the-reach-of-language/zh/
-  lang: zh-CN
-  label: 中文
+  url: /blog/2026/beyond-the-reach-of-language/en/
+  lang: en
+  label: English
 ---
 
-When making coffee today, I distributed the grounds with my index finger the way my girlfriend taught me, and the pads of my middle and distal phalanges felt the lingering warmth of the freshly ground beans. It was the thermal energy transferred from my own hands cranking the grinder moments before. Suddenly, I felt deeply moved—I have read about "the warmth of the soil" in more than one book, yet I had never once felt it for myself. Soil and coffee grounds share a very similar color; I wondered, what is it that turns and grinds the earth?
+今天做咖啡时按女朋友教我的方式用食指布粉，食指第二节第三节的指腹感觉到了刚研磨的粉末是温热的。这是我刚才旋转磨粉器转化传导留下的热能。忽然觉得很感动--我曾经在不止一本书中读到过“泥土的温度”，但却一次都没有自己去感受过。泥土和咖啡粉颜色很相似，而转动研磨它的是又什么呢？
 
-{% include essay-painting.liquid file='coffee.webp' alt='He levels the grounds in a portafilter with his fingertip, a hand grinder beside him.' opening=true %}
+{% include essay-painting.liquid file='coffee.webp' alt='主人公用指腹抹平粉碗里的咖啡粉，手摇磨豆机就在手边。' opening=true %}
 
-In an era of linguistic excess, everything can be "distilled" and imitated. Reading books, papers, and blogs, watching new concepts and metaphors arbitrarily overwrite the distribution of language and forge novel connections between imagery—I grew anxious that my own voice would be assimilated by the context around me. So I turned to older books and older texts, only to feel it was of little help. Those of us working in NLP and AI have long shared a consensus: "Language is a form of compression." When we invoke this idea, "language" usually exists as our object of study. Yet when it settles into our daily lives, its compressive nature has long been taken for granted and diluted—take _shichen_ (traditional two-hour periods), "weeks," and "months," for instance. With clocks and digital calendars, we no longer need to experience the connection between the cycles of time and the trajectories of celestial bodies in our everyday lives.
+语言过剩的时代，一切都是可以被“蒸馏”的，可以被模仿的。看书，看论文，看博客，看新的概念和借喻蛮不讲理地更改替代语言的分布，创造意象之间的新链接。我焦虑于自己的语言会被所置身的语言环境同化，于是去看更多的老书和旧文字，却感觉于事无补。做NLP和AI的人应该早有共识，“语言是一种压缩”。在提到这个共识时，“语言”往往是作为我们的研究对象而存在。落在我们的生活中，语言的压缩性，早就被习以为常和稀释了--例如”时辰”，“星期”，和“月分”，有了钟表和数字显示的日历，我们不用在每天的使用体验中去感受时间的周期和天体运行的轨迹关联。
 
-{% include essay-painting.liquid file='books.webp' alt='He turns a page as a crescent moon rises above a shelf of old books.' %}
+{% include essay-painting.liquid file='books.webp' alt='他伸手翻过旧书的一页。书架上方，一弯新月升起。' %}
 
-Saining once gave an example on a podcast: when reconstructing the scene of their podcast conversation, we only need information relevant to the target objects—such as the fact that a microphone can rest stably on a table. We don't care about the lighting at every point on the tabletop, nor every fine detail of its wood grain. Representations like the texture of the table or the mass of the microphone are simply "unimportant" to the conversation. The information a world model needs to characterize target states is remarkably limited compared to what is required to reconstruct an entire physical space (even though it still largely transcends the boundaries of language). Yet it wasn't until I just wrote those words down that it hit me: even the "meaningless" words of mundane life are keys, clues, and pointers—directing us toward an entire space waiting to be understood and felt. And that part—the feeling and the understanding—when circumstances allow, was never meant to be outsourced to more detailed descriptions or further modeling.
+赛宁曾经在播客里举例说，在重建他们的播客的对话时，只需要和目标对象相关的信息，比如说话筒可以在桌子上可以放住，然后我们并不会去关心桌面上每一点的光照，也不会关心桌子上每一个细节的纹理。一些表征例如桌子的纹理和话筒的质量，对于这个对话就“不重要”；world model用来刻画目标states所需要的信息，相比于重建整个空间所需要的信息，往往非常有限（即便如此也大抵超越了语言的范畴）。可刚刚写下这些文字时我才惊觉：哪怕是庸常生活中“无意义”的语言也是钥匙，是线索，是指针，指向一串可以被理解和感受的空间。而感受和理解的部分，在条件允许的情况下，本可以不由任何更详细的表达或建模继续代劳。
 
-{% include essay-painting.liquid file='microphone.webp' alt='He listens through an earbud as two podcast hosts talk into microphones on his laptop screen.' %}
+{% include essay-painting.liquid file='microphone.webp' alt='他戴着耳机听播客。笔记本电脑的屏幕里，两位讲者正对着各自的麦克风交谈。' %}
 
-Yesterday, I also mentioned to my girlfriend that I haven't taken photos in a very long time. Thinking back on it now, I realize I simply haven't let myself "feel" in a very long time. Last autumn, before I left for New York to start my PhD, she gave me a copy of _Penguins and Other Seabirds_. I have long known the appearances and habits of all nineteen species of penguins in that book by heart, yet I have never seen them with my own eyes, nor felt the bracing, shiver-inducing clarity of a cold wind blowing across the Southern Hemisphere.
+昨天也和女友聊到我已经很久没有拍照了，现在想起会觉得，我是已经很久没有去“感受”了。去年秋天在我前往纽约读博之前，她送给过我一本《企鹅和其他海鸟》，书里的十九种企鹅的样子和习性我早就烂熟于心，可我从未亲眼看到它们，也没有感受过南半球的冷风吹过时让人“一激灵”的清醒。
 
-{% include essay-painting.liquid file='seabirds.webp' alt='He bends over a field guide in front of his screen. A few brushstrokes suggest penguins on the page. His camera rests to one side.' %}
+{% include essay-painting.liquid file='seabirds.webp' alt='屏幕前摊着一本海鸟图鉴。他俯身看书页上几笔勾出的企鹅，相机搁在一旁。' %}
 
-As far as making a cup of coffee is concerned, the residual warmth of the grounds is "unimportant information." Had I ground the beans a little slower, or were I currently in the warm climate of Miami, or had I used a distribution tool instead of my index finger, I never would have captured that trivial detail. It wouldn't have changed the cup of coffee I brewed, nor would it have sparked these musings and this essay, taking up a "precious" Monday afternoon. Yet these "meaningless" and "unimportant" things that demand to be felt may very well be the places that language models—or any models—can never reach. As a researcher, I may often need to ignore them; as the "person" I hope to become, I know I need to step right into them.
+对于制作一杯咖啡而言，咖啡粉末残留的温度就是“不重要的信息”。假如我磨得慢一点，或如果我此刻身处气候温暖的迈阿密，亦或者我使用布粉器而非食指，这份不重要的信息也不会被我捕捉到，也不会影响我做了一杯什么样的咖啡，我亦不会有这样的遐思和随笔，占用“宝贵”的周一一下午的时间。而这些“无意义”和“不重要”的，需要去感受的内容，或许是语言模型或任何模型都无法到达之处。作为一个研究者，我或许需要时常忽略它们，而对于我希望成为的“人”，我需要走入其中。
 
-{% include essay-painting.liquid file='afternoon.webp' alt='He looks up from his book and screen, turns away, and walks down a path into the hills.' %}
+{% include essay-painting.liquid file='afternoon.webp' alt='他从书与屏幕前抬起头，转过身，沿小径向山中走去。' %}

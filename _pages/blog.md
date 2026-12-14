@@ -127,7 +127,7 @@ pagination:
 <div class="blog-entry-with-art">
           <div class="blog-entry-text">
 {% endif %}
-        <h3>
+        <h3{% if post.lang and post.lang != site.lang %} lang="{{ post.lang }}"{% endif %}>
         {% if post.redirect == blank %}
           <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
         {% elsif post.redirect contains '://' %}
