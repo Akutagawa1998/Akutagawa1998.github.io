@@ -65,9 +65,9 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-night-flight-on-gold-mountain",
+            },{id: "post-金山夜奔",
         
-          title: "Night Flight on Gold Mountain",
+          title: "金山夜奔",
         
         description: "",
         section: "Posts",
@@ -76,9 +76,9 @@ ninja.data = [{
             window.location.href = "/blog/2026/night-flight-on-gold-mountain/";
           
         },
-      },{id: "post-beyond-the-reach-of-language",
+      },{id: "post-语言无法到达之处",
         
-          title: "Beyond the Reach of Language",
+          title: "语言无法到达之处",
         
         description: "",
         section: "Posts",
