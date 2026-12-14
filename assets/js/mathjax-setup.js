@@ -10,11 +10,18 @@ window.MathJax = {
     renderActions: {
       addCss: [
         200,
-        function (doc) {
+        function () {
+          if (document.getElementById("mathjax-styles")) return;
           const style = document.createElement("style");
-          style.innerHTML = `
-          .mjx-container {
+          style.id = "mathjax-styles";
+          style.textContent = `
+          mjx-container {
             color: inherit;
+          }
+          mjx-container[display="true"] {
+            max-width: 100%;
+            min-width: 0;
+            overflow-x: auto;
           }
         `;
           document.head.appendChild(style);

@@ -1,3 +1,20 @@
+## [1.7.1] - 2026-12-15
+
+### Features
+
+- A page can turn MathJax on for itself with `math: true` in its front matter (or off with `math: false`); the site-wide `enable_math` stays off.
+- Display equations wider than the column scroll sideways in their own box instead of pushing the page wider.
+
+### Design Rationale
+
+- MathJax was switched off for the whole site in 1.1.0 because no page used it. Turning it on per page lets one page with formulas load it without every other page paying for it.
+- The colour rule in `assets/js/mathjax-setup.js` now names the `mjx-container` element that MathJax 3 renders; the old `.mjx-container` class selector matched nothing. The style is added once even if MathJax runs its render actions again, and the setup script now comes before the MathJax script in the page.
+
+### Notes & Caveats
+
+- On a page with math on, the site's Content Security Policy blocks the ES6 polyfill from cdnjs that al-folio loads with MathJax, which leaves an error in the console. MathJax renders without it.
+- Checked with a temporary page (inline and display math) on the dev server in Chrome at 1440×900 and 375×812: both formulas render, the style is added once, and a 651 px equation scrolls inside a 345 px column without widening the page.
+
 ## [1.7.0] - 2026-12-13
 
 ### Features
